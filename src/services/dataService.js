@@ -38,6 +38,34 @@ const setLocal = (key, data) => {
   }
 }
 
+const breedAliases = {
+  Sindhi: ['red sindhi'],
+  Haryanvi: ['hariana', 'hariyana']
+}
+
+const normalizeBreedName = (name) => name?.trim().toLowerCase()
+
+const selectSupportedBreeds = (records = []) => {
+  const savedRecords = Array.isArray(records) ? records : []
+
+  return initialBreeds.map((defaultBreed) => {
+    const acceptedNames = [defaultBreed.name, ...(breedAliases[defaultBreed.name] || [])]
+    const savedBreed = savedRecords.find((breed) =>
+      acceptedNames.includes(normalizeBreedName(breed?.name))
+    )
+
+    return savedBreed
+      ? {
+          ...defaultBreed,
+          ...savedBreed,
+          name: defaultBreed.name,
+          image: defaultBreed.image,
+          cowsCount: defaultBreed.cowsCount
+        }
+      : defaultBreed
+  })
+}
+
 // Initialize default data if not existing
 export const initializeDataStore = () => {
   if (!localStorage.getItem(STORAGE_KEYS.COWS)) {
@@ -138,9 +166,11 @@ export const fetchBreeds = async () => {
   if (isSupabaseConfigured) {
     const { data, error } = await supabase.from('breeds').select('*')
     if (error) throw error
-    return data
+    return selectSupportedBreeds(data)
   }
-  return getLocal(STORAGE_KEYS.BREEDS, initialBreeds)
+  const selectedBreeds = selectSupportedBreeds(getLocal(STORAGE_KEYS.BREEDS, initialBreeds))
+  setLocal(STORAGE_KEYS.BREEDS, selectedBreeds)
+  return selectedBreeds
 }
 
 // ---- MISSING COWS API ----

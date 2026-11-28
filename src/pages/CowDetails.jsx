@@ -23,11 +23,11 @@ export const CowDetails = () => {
         <h2 className="text-2xl font-bold font-serif text-stone-800">Cow Profile Not Found</h2>
         <p className="text-sm text-stone-500">The requested cow record does not exist in our sanctuary directory.</p>
         <Link
-          to="/#featured-residents"
+          to="/#cow-breeds"
           className="inline-flex items-center gap-2 px-4 py-2 bg-gau-green-700 text-white rounded-xl text-xs font-bold"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>Back to Cow Profiles</span>
+          <span>Explore Cow Breeds</span>
         </Link>
       </div>
     )
@@ -39,11 +39,11 @@ export const CowDetails = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       <div className="flex items-center justify-between gap-4">
         <Link
-          to="/#featured-residents"
+          to="/#cow-breeds"
           className="inline-flex items-center gap-2 text-xs font-bold text-stone-600 hover:text-gau-green-800 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>Back to Cow Profiles</span>
+          <span>Explore Cow Breeds</span>
         </Link>
         <Link
           to="/donate-a-cow"

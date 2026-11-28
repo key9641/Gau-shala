@@ -11,7 +11,7 @@ export const BreedCard = ({ breed, totalCows = 100 }) => {
         <img
           src={breed.image || breed.image_url || 'https://images.unsplash.com/photo-1570042225831-d98fa7577f1e?auto=format&fit=crop&w=800&q=80'}
           alt={breed.name}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          className={`w-full h-full ${breed.name === 'Gir' ? 'object-contain' : 'object-cover'} group-hover:scale-105 transition-transform duration-500`}
         />
         <div className="absolute top-3 right-3 bg-amber-500 text-white font-bold text-xs px-2.5 py-1 rounded-full shadow-md flex items-center gap-1">
           <Award className="w-3.5 h-3.5" />

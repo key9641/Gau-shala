@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom'
 import {
   Heart,
   MapPin,
-  Search,
   BookOpen,
   ArrowRight,
   ShieldCheck,
@@ -11,16 +10,9 @@ import {
   Sparkles,
   ChevronRight
 } from 'lucide-react'
-import { useData } from '../context/DataContext'
-import { StatCard } from '../components/StatCard'
-import { CowCard } from '../components/CowCard'
+import { initialBreeds } from '../data/mockData'
 
 export const Home = () => {
-  const { stats, cows, loading } = useData()
-
-  // Show a few residents from the cow directory
-  const featuredCows = cows.slice(0, 3)
-
   return (
     <div className="space-y-16 pb-16">
       {/* 1. HERO SECTION */}
@@ -61,10 +53,10 @@ export const Home = () => {
                 </Link>
 
                 <a
-                  href="#featured-residents"
+                  href="#cow-breeds"
                   className="w-full sm:w-auto flex items-center justify-center gap-2 px-7 py-4 rounded-xl text-base font-bold text-gau-green-900 bg-white border border-gau-brown-200 hover:bg-stone-50 hover:border-gau-green-600 shadow-soft transition-all duration-200"
                 >
-                  <span>Explore Our Cows</span>
+                  <span>Explore Our Breeds</span>
                   <ArrowRight className="w-4 h-4 text-gau-green-700" />
                 </a>
               </div>
@@ -115,46 +107,7 @@ export const Home = () => {
         </div>
       </section>
 
-      {/* 2. LIVE STATISTICS SECTION */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-20">
-        <div className="text-center mb-6">
-          <p className="text-xs font-bold tracking-widest uppercase text-gau-green-700">Live Sanctuary Dashboard</p>
-          <h2 className="text-2xl sm:text-3xl font-serif font-bold text-stone-900">Current Gaushala Statistics</h2>
-        </div>
-
-        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          <StatCard
-            icon={Heart}
-            title="Total Cows"
-            value={loading ? '...' : stats.totalCows}
-            subtext="In Sanctuary"
-            color="green"
-          />
-          <StatCard
-            icon={Search}
-            title="Missing Cows"
-            value={loading ? '...' : stats.missingCowsCount}
-            subtext="Active alerts"
-            color="rose"
-          />
-          <StatCard
-            icon={BookOpen}
-            title="Cow Breeds"
-            value={loading ? '...' : stats.breedsCount}
-            subtext="Desi & protected"
-            color="amber"
-          />
-          <StatCard
-            icon={Award}
-            title="Total Donations"
-            value={loading ? '...' : `₹${stats.totalDonationsAmount.toLocaleString('en-IN')}`}
-            subtext="Crowd funded"
-            color="brown"
-          />
-        </div>
-      </section>
-
-      {/* 3. MAIN FEATURE CARDS */}
+      {/* 2. MAIN FEATURE CARDS */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
         <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
           <span className="text-xs font-bold tracking-widest uppercase text-amber-600 bg-amber-50 px-3 py-1 rounded-full border border-amber-200">
@@ -216,16 +169,16 @@ export const Home = () => {
               <div className="w-14 h-14 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
                 <BookOpen className="w-7 h-7" />
               </div>
-              <h3 className="text-xl font-serif font-bold text-stone-900">3. Breeds & AI ID</h3>
+              <h3 className="text-xl font-serif font-bold text-stone-900">3. Cow Breeds</h3>
               <p className="text-sm text-stone-600 leading-relaxed">
-                Explore indigenous breeds like Gir, Sahiwal, and Tharparkar. View population distribution charts and test the AI breed identification upload interface.
+                Explore the six cow breeds cared for at GauSeva: Sahiwal, Gir, Haryanvi, Sindhi, Tharparkar, and Rathi.
               </p>
             </div>
             <Link
               to="/breeds"
               className="mt-6 inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 hover:text-blue-800 group-hover:translate-x-1 transition-transform"
             >
-              <span>Explore Breeds & AI Tool</span>
+              <span>Explore Cow Breeds</span>
               <ChevronRight className="w-4 h-4" />
             </Link>
           </div>
@@ -233,20 +186,34 @@ export const Home = () => {
         </div>
       </section>
 
-      {/* 4. FEATURED RESIDENTS SPOTLIGHT */}
-      <section id="featured-residents" className="bg-gau-cream/50 py-16 border-y border-stone-200/60">
+      {/* 3. COW BREEDS */}
+      <section id="cow-breeds" className="bg-gau-cream/50 py-16 border-y border-stone-200/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-            <div>
-              <span className="text-xs font-bold tracking-widest uppercase text-gau-green-700">Resident Spotlights</span>
-              <h2 className="text-3xl font-serif font-bold text-stone-900 mt-1">Cows Under Loving Care</h2>
-              <p className="text-stone-600 text-sm mt-1">Meet a few of the cows living in our sanctuary.</p>
-            </div>
+          <div className="text-center max-w-3xl mx-auto mb-10 space-y-3">
+            <span className="text-xs font-bold tracking-widest uppercase text-gau-green-700">Our Cows</span>
+            <h2 className="text-3xl sm:text-4xl font-serif font-bold text-stone-900">Cow Breeds at GauSeva</h2>
+            <p className="text-stone-600 text-sm sm:text-base">Meet the Sahiwal, Gir, and Haryanvi breeds cared for at our gaushala.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {featuredCows.map((cow) => (
-              <CowCard key={cow.id} cow={cow} />
+            {initialBreeds.map((breed) => (
+              <article key={breed.name} className="bg-white rounded-2xl border border-stone-200/80 overflow-hidden shadow-soft hover:shadow-soft-lg transition-shadow">
+                <div className="aspect-[4/3] overflow-hidden bg-stone-100">
+                  <img
+                    src={breed.image}
+                    alt={`${breed.name} cow`}
+                    className={`w-full h-full ${breed.name === 'Gir' ? 'object-contain' : 'object-cover'}`}
+                    loading="lazy"
+                  />
+                </div>
+                <div className="p-5">
+                  <h3 className="text-xl font-serif font-bold text-stone-900">{breed.name}</h3>
+                  <p className="mt-2 text-sm text-stone-600 leading-relaxed">{breed.description}</p>
+                  <span className="mt-3 inline-flex items-center rounded-full bg-gau-green-50 px-3 py-1 text-xs font-bold text-gau-green-800">
+                    {breed.cowsCount} cows in care
+                  </span>
+                </div>
+              </article>
             ))}
           </div>
         </div>
